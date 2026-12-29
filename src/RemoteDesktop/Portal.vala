@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: org.freedesktop.impl.portal.RemoteDesktop backend. Downstream only.
+ * Orbylis Desktop: org.freedesktop.impl.portal.RemoteDesktop backend. Downstream only.
  * Why: remote support, automation and input-sharing apps need the RemoteDesktop portal; Pantheon
  * has no backend. Mutter already implements org.gnome.Mutter.RemoteDesktop, so this is a
  * translation layer, a consent dialog and the pairing with a screen cast.
@@ -28,7 +28,7 @@ public class RemoteDesktop.Portal : Object {
     internal Clipboard clipboard;
 
     private const string ENABLED_KEY = "remote-desktop-enabled";
-    private Settings settings = new Settings ("com.oculusdesktop.portals.remote-desktop");
+    private Settings settings = new Settings ("org.orbylis.portals.remote-desktop");
 
     public Portal (DBusConnection connection) {
         this.connection = connection;

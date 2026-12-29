@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: the request object xdg-desktop-portal closes to withdraw a dialog.
+ * Orbylis Desktop: the request object xdg-desktop-portal closes to withdraw a dialog.
  */
 
 [DBus (name = "org.freedesktop.impl.portal.Request")]

@@ -1,5 +1,5 @@
 /*
- * SPDX-FileCopyrightText: 2026 Oculus Desktop
+ * SPDX-FileCopyrightText: 2026 Orbylis Desktop
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 

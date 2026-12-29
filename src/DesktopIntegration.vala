@@ -3,7 +3,7 @@
  * SPDX-License-Identifier: LGPL-2.1-or-later
  */
 
-[DBus (name = "com.oculusdesktop.gala.DesktopIntegration")]
+[DBus (name = "org.orbylis.gala.DesktopIntegration")]
 public interface Gala.DesktopIntegration : Object {
     public struct RunningApplications {
         string app_id;
@@ -15,8 +15,8 @@ public interface Gala.DesktopIntegration : Object {
         HashTable<string, Variant> details;
     }
 
-    private const string NAME = "com.oculusdesktop.gala.DesktopIntegration";
-    private const string PATH = "/com/oculusdesktop/gala/DesktopIntegration";
+    private const string NAME = "org.orbylis.gala.DesktopIntegration";
+    private const string PATH = "/org/orbylis/gala/DesktopIntegration";
 
     public signal void running_applications_changed ();
 

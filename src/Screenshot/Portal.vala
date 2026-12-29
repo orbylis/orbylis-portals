@@ -252,7 +252,7 @@ public class Screenshot.Portal : Object {
 
     private string get_tmp_filename () {
         var dir = Environment.get_user_cache_dir ();
-        var name = "com.oculusdesktop.portals.screenshot-%lu.png".printf (Random.next_int ());
+        var name = "org.orbylis.portals.screenshot-%lu.png".printf (Random.next_int ());
         return Path.build_filename (dir, name);
     }
 }

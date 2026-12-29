@@ -58,7 +58,7 @@ public class ScreenCast.Session : Object {
     private PipeWireStream[] streams = {};
     private int required_streams = 0;
 
-    // Oculus Desktop: a RemoteDesktop session owns this one, and starts and stops it in Mutter
+    // Orbylis Desktop: a RemoteDesktop session owns this one, and starts and stops it in Mutter
     private bool paired = false;
     internal bool is_closed = false;
     private bool start_pending = false;
@@ -100,7 +100,7 @@ public class ScreenCast.Session : Object {
 
         try {
             session = yield Bus.get_proxy (SESSION, "org.gnome.Mutter.ScreenCast", session_handle);
-            // Oculus Desktop: Mutter can end a session by itself, e.g. the panel's Stop button.
+            // Orbylis Desktop: Mutter can end a session by itself, e.g. the panel's Stop button.
             // A paired session is ended by its RemoteDesktop session instead.
             if (!paired) {
                 session.closed.connect (on_mutter_closed);
@@ -186,13 +186,13 @@ public class ScreenCast.Session : Object {
         dialog.present ();
     }
 
-    // Oculus Desktop: record what the user always allowed, without a dialog
+    // Orbylis Desktop: record what the user always allowed, without a dialog
     internal void start_allowed (Grant grant) {
         start_pending = true;
         setup_recording.begin ({}, grant.monitors, grant.is_virtual);
     }
 
-    // Oculus Desktop: the app withdrew its Start request
+    // Orbylis Desktop: the app withdrew its Start request
     internal void cancel_start () {
         if (dialog != null) {
             dialog.response (CANCEL);

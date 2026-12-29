@@ -1,16 +1,16 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: asks whether a sandboxed app may use wlr-layer-shell. Downstream only.
+ * Orbylis Desktop: asks whether a sandboxed app may use wlr-layer-shell. Downstream only.
  * Why: Gala holds the layer surface of a sandboxed app that was not granted layer-shell and asks
  * here. This is the same process as the portal dialogs, so the dialog looks like them and stays
  * above other windows.
  * Removal condition: drop if layer-shell is no longer asked about per app.
  */
 
-[DBus (name = "com.oculusdesktop.LayerShellPrompt")]
+[DBus (name = "org.orbylis.LayerShellPrompt")]
 public class LayerShellPrompt : Object {
-    public const string OBJECT_PATH = "/com/oculusdesktop/LayerShellPrompt";
+    public const string OBJECT_PATH = "/org/orbylis/LayerShellPrompt";
 
     // The answers: allow once, allow always, deny once, deny always
     private const uint32 ALLOW_ONCE = 0;

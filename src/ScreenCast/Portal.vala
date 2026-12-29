@@ -30,7 +30,7 @@ public class ScreenCast.Portal : Object {
 
     private HashTable<string, Session> sessions;
 
-    // Oculus Desktop: screen halves of RemoteDesktop sessions. The frontend sends SelectSources for
+    // Orbylis Desktop: screen halves of RemoteDesktop sessions. The frontend sends SelectSources for
     // them here, with the RemoteDesktop session handle.
     internal static HashTable<string, Session> remote_desktop_sessions;
 
@@ -169,7 +169,7 @@ public class ScreenCast.Portal : Object {
             return 1;
         }
 
-        // Oculus Desktop: "Always allow". Restore data only says which screens this app had.
+        // Orbylis Desktop: "Always allow". Restore data only says which screens this app had.
         var grant = yield Grant.lookup (Grant.SCREEN_CAST_TABLE, app_id);
         if (grant != null) {
             var restored = Grant.parse (session.restore_data);

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: org.freedesktop.impl.portal.Clipboard for remote desktop sessions. Downstream only.
+ * Orbylis Desktop: org.freedesktop.impl.portal.Clipboard for remote desktop sessions. Downstream only.
  * Removal condition: as for the RemoteDesktop backend next to it.
  */
 

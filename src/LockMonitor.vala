@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: nothing may watch or control a locked screen. Downstream only.
+ * Orbylis Desktop: nothing may watch or control a locked screen. Downstream only.
  * Gala reports active while the screen is locked or blanked.
  */
 

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: org.freedesktop.impl.portal.InputCapture backend. Downstream only.
+ * Orbylis Desktop: org.freedesktop.impl.portal.InputCapture backend. Downstream only.
  * Why: Input Leap, Deskflow and similar need the InputCapture portal; Pantheon has no backend,
  * so the frontend falls through to nothing. Mutter already implements org.gnome.Mutter.InputCapture
  * (barriers, libei hand-off), so this is a thin translation layer plus a consent dialog.

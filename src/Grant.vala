@@ -1,15 +1,15 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: "Always allow" for screen sharing and remote control. Downstream only.
+ * Orbylis Desktop: "Always allow" for screen sharing and remote control. Downstream only.
  * Why: xdg-desktop-portal remembers a choice only for apps that ask it to, so the backend keeps
  * its own grant, one per app and portal. System Settings lists and removes them.
  * Removal condition: drop if the frontend or elementary/portals gains an equivalent.
  */
 
 public class Grant : Object {
-    public const string SCREEN_CAST_TABLE = "oculus-screencast-always";
-    public const string REMOTE_DESKTOP_TABLE = "oculus-remote-desktop-always";
+    public const string SCREEN_CAST_TABLE = "orbylis-screencast-always";
+    public const string REMOTE_DESKTOP_TABLE = "orbylis-remote-desktop-always";
 
     private const string VENDOR = "Pantheon";
     // 1 and 2 were restore data only, written by RemoteDesktop before there were grants

@@ -1,7 +1,7 @@
 /*
  * SPDX-License-Identifier: LGPL-2.1-or-later
  *
- * Oculus Desktop: org.freedesktop.impl.portal.GlobalShortcuts backend. Downstream only.
+ * Orbylis Desktop: org.freedesktop.impl.portal.GlobalShortcuts backend. Downstream only.
  * Why: mutter has no portal-facing shortcut API, and Pantheon has no backend, so push-to-talk,
  * screen recorders and similar cannot bind shortcuts on Wayland. Gala already exposes
  * org.gnome.Shell.GrabAccelerators (used by the dock); this translates the portal onto it.
@@ -72,7 +72,7 @@ public class GlobalShortcuts.Portal : Object {
 
     public Portal (DBusConnection connection) {
         this.connection = connection;
-        store_path = Path.build_filename (Environment.get_user_config_dir (), "com.oculusdesktop.portals", "global-shortcuts.ini");
+        store_path = Path.build_filename (Environment.get_user_config_dir (), "org.orbylis.portals", "global-shortcuts.ini");
         try {
             store.load_from_file (store_path, KeyFileFlags.NONE);
         } catch (Error e) {

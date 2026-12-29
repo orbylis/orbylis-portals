@@ -107,7 +107,7 @@ public struct FakeApp {
     public HashTable<string, Variant> details;
 }
 
-[DBus (name = "com.oculusdesktop.gala.DesktopIntegration")]
+[DBus (name = "org.orbylis.gala.DesktopIntegration")]
 public class FakeIntegration : Object {
     public FakeApp[] get_running_applications () throws Error {
         return {
@@ -172,11 +172,11 @@ public class Fakes : Object {
                 bus.register_object ("/org/freedesktop/Notifications", notifications);
                 bus.register_object ("/org/gnome/Shell", shell);
                 bus.register_object ("/org/gnome/Shell/Screenshot", screenshot);
-                bus.register_object ("/com/oculusdesktop/gala/DesktopIntegration", new FakeIntegration ());
+                bus.register_object ("/org/orbylis/gala/DesktopIntegration", new FakeIntegration ());
                 foreach (unowned var name in new string[] {
                     "org.freedesktop.impl.portal.PermissionStore", "org.freedesktop.Notifications",
                     "org.freedesktop.Accounts",
-                    "org.gnome.Shell", "org.gnome.Shell.Screenshot", "com.oculusdesktop.gala.DesktopIntegration"
+                    "org.gnome.Shell", "org.gnome.Shell.Screenshot", "org.orbylis.gala.DesktopIntegration"
                 }) {
                     bus.call_sync (
                         "org.freedesktop.DBus", "/org/freedesktop/DBus", "org.freedesktop.DBus", "RequestName",

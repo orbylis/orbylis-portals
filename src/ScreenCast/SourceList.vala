@@ -5,13 +5,13 @@
  * Authored by: Leonhard Kargl <leo.kargl@proton.me>
  */
 
-// Oculus Desktop: split out of Dialog so the RemoteDesktop dialog can offer the same choice
+// Orbylis Desktop: split out of Dialog so the RemoteDesktop dialog can offer the same choice
 public class ScreenCast.SourceList : Gtk.Box {
     public SourceType source_types { get; construct; }
     public bool allow_multiple { get; construct; }
 
     public int n_selected { get; private set; default = 0; }
-    // Oculus Desktop: a window cannot be matched again later, so such a choice is not remembered
+    // Orbylis Desktop: a window cannot be matched again later, so such a choice is not remembered
     public bool window_selected { get; private set; default = false; }
     private int n_windows = 0;
 

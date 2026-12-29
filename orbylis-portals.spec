@@ -1,10 +1,10 @@
 
-Name:           oculus-portals
+Name:           orbylis-portals
 Version:        27.0
 Release:        %autorelease -b 19
-Summary:        Desktop portal backends of Oculus Desktop
+Summary:        Desktop portal backends of Orbylis Desktop
 License:        LGPL-2.1-or-later AND GPL-3.0-or-later
-URL:            https://github.com/oculus-desktop/oculus-portals
+URL:            https://github.com/orbylis/orbylis-portals
 # This spec lives in the source repository; the archive is "git archive" of the released commit
 Source0:        %{name}-%{version}.tar.gz
 
@@ -39,7 +39,7 @@ The xdg-desktop-portal backends that show the desktop's dialogs to sandboxed
 apps.
 
 It originated at elementary OS (https://github.com/elementary/portals) and is
-now maintained by Oculus Desktop.
+now maintained by Orbylis Desktop.
 
 %prep
 %autosetup
@@ -73,7 +73,7 @@ xvfb-run -a -s '-screen 0 1280x800x24' dbus-run-session -- meson test -C %{_vpat
 %{_libexecdir}/xdg-desktop-portal-pantheon
 %{_datadir}/dbus-1/services/org.freedesktop.impl.portal.desktop.pantheon.service
 %{_datadir}/glib-2.0/schemas/xdg-desktop-portal-pantheon.gschema.xml
-%{_metainfodir}/com.oculusdesktop.portals.metainfo.xml
+%{_metainfodir}/org.orbylis.portals.metainfo.xml
 %{_datadir}/xdg-desktop-portal/pantheon-portals.conf
 %{_datadir}/xdg-desktop-portal/portals/pantheon.portal
 
