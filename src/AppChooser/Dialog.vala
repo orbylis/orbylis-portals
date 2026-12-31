@@ -66,7 +66,7 @@ public class AppChooser.Dialog : PortalDialog {
 
         secondary_text = _("Open with…");
         if (filename != "") {
-            secondary_text = _("Open “%s” with…").printf (filename);
+            secondary_text = _("Open “%s” with…").printf (shorten (filename));
         }
 
         var placeholder = new Granite.Placeholder (_("No installed apps can open %s").printf (content_description)) {
@@ -79,8 +79,10 @@ public class AppChooser.Dialog : PortalDialog {
         };
         listbox.set_placeholder (placeholder);
 
+        // Room for four or five apps: the window grows past default_height rather than squeeze the list
         var scrolled_window = new Gtk.ScrolledWindow () {
-            child = listbox
+            child = listbox,
+            min_content_height = 225
         };
 
         var frame = new Gtk.Frame (null) {
@@ -92,6 +94,7 @@ public class AppChooser.Dialog : PortalDialog {
         };
 
         allow_label = _("Open");
+        icon_arrow = true;
 
         content = frame;
         default_height = 425;
@@ -108,6 +111,22 @@ public class AppChooser.Dialog : PortalDialog {
         listbox.row_selected.connect ((row) => {
             form_valid = row != null;
         });
+    }
+
+    // A long file name wraps over many lines. Cut its middle, which keeps the extension
+    private static string shorten (string name) {
+        const int HEAD = 24;
+        const int TAIL = 14;
+
+        var length = name.char_count ();
+        if (length <= HEAD + TAIL + 1) {
+            return name;
+        }
+
+        return "%s…%s".printf (
+            name.substring (0, name.index_of_nth_char (HEAD)),
+            name.substring (name.index_of_nth_char (length - TAIL))
+        );
     }
 
     private void add_choice (string choice) {

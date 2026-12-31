@@ -46,6 +46,11 @@ public class PortalDialog : Gtk.Window, PantheonWayland.ExtendedBehavior {
 
     public ActionType action_type { get; set; default = SUGGESTED; }
 
+    /**
+     * Whether the icons stand side by side, with an arrow from the primary to the secondary one, instead of overlapping
+     */
+    public bool icon_arrow { get; set; default = false; }
+
     public enum ActionType {
         SUGGESTED,
         DESTRUCTIVE
@@ -93,6 +98,20 @@ public class PortalDialog : Gtk.Window, PantheonWayland.ExtendedBehavior {
             halign = CENTER
         };
         overlay.add_overlay (primary_icon);
+
+        notify["icon-arrow"].connect (() => {
+            if (!icon_arrow || overlay.child != secondary_icon) {
+                return;
+            }
+
+            overlay.remove_overlay (primary_icon);
+
+            var icons = new Granite.Box (HORIZONTAL);
+            icons.append (primary_icon);
+            icons.append (new Gtk.Image.from_icon_name ("go-next-symbolic"));
+            overlay.child = icons;
+            icons.append (secondary_icon);
+        });
 
         var header_label = new Granite.HeaderLabel ("") {
             size = H3
